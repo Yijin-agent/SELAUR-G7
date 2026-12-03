@@ -7,6 +7,8 @@ This repository is maintained by Group G7. It preserves the original SELAUR
 implementation as the experimental foundation while allowing multiple research
 directions to be developed and evaluated independently.
 
+**Repository:** https://github.com/Yijin-agent/SELAUR-G7
+
 > **Current implementation:** Action-SELAUR token scoping is implemented on
 > this branch. Full-response SELAUR remains the default for backward
 > compatibility.
@@ -265,7 +267,7 @@ Unit tests:
 pytest tests/selaur -q
 ```
 
-## Preliminary Seed 0 Results
+## Preliminary Results
 
 We compare Full SELAUR, Action-SELAUR, and the non-action control on WebShop
 and ALFWorld using Qwen2.5-1.5B-Instruct. All conditions use the same training
@@ -273,18 +275,40 @@ configuration (150 training steps and 8 rollouts); only the uncertainty token
 scope changes.
 
 The table reports the best observed validation checkpoint selected separately
-for each method. These are preliminary single-seed results, so the differences
-should be treated as evidence for further study rather than statistical proof.
-Seed 1 is not included because those runs are still incomplete.
+for each method. These are preliminary results with too few seeds for
+statistical inference, so differences should be treated as evidence for
+further study rather than proof. WebShop has two completed seeds; ALFWorld
+currently has one completed seed.
+
+### WebShop two-seed comparison
+
+| Seed | Metric | Full SELAUR | Action-SELAUR | Non-action control |
+| --- | --- | ---: | ---: | ---: |
+| 0 | Best validation success | 69.1% @ step 115 | **78.9% @ step 145** | 75.0% @ step 145 |
+| 0 | Task score at selected checkpoint | 0.810 | **0.906** | 0.859 |
+| 1 | Best validation success | 75.4% @ step 145 | **75.8% @ step 150** | 74.6% @ step 150 |
+| 1 | Task score at selected checkpoint | 0.874 | 0.863 | **0.876** |
+
+Across the two completed WebShop seeds, Action-SELAUR has the highest mean
+best-checkpoint success (77.4%, versus 72.3% for Full SELAUR and 74.8% for
+the non-action control). With only two seeds, this is descriptive rather than
+a statistically reliable estimate. Seed 1 also shows that the success-rate
+advantage is small and does not necessarily imply the highest task score.
+
+![WebShop Seed 0 and Seed 1 comparison](results/seed-comparison/webshop-seed0-seed1-comparison.svg)
+
+![WebShop two-seed summary](results/seed-comparison/webshop-two-seed-summary.svg)
+
+### Detailed Seed 0 results
 
 ### Best observed validation checkpoint
 
 | Environment | Full SELAUR | Action-SELAUR | Non-action control |
 | --- | ---: | ---: | ---: |
-| WebShop | 64.8% @ step 120 | **78.9% @ step 145** | 70.7% @ step 145 |
+| WebShop | 69.1% @ step 115 | **78.9% @ step 145** | 75.0% @ step 145 |
 | ALFWorld | 84.4% @ step 145 | **85.2% @ step 100** | 83.6% @ step 145 |
 
-Action-SELAUR improves the best observed WebShop validation success by 14.1
+Action-SELAUR improves the best observed WebShop validation success by 9.8
 percentage points over Full SELAUR. On ALFWorld, its 0.8-point lead corresponds
 to one validation episode and is not meaningful evidence on its own.
 
@@ -318,6 +342,26 @@ selected best checkpoint. It is descriptive only: the number of validation
 episodes per task type is small in this single-seed study.
 
 ![ALFWorld validation success by task type](results/seed0/alfworld-task-breakdown.svg)
+
+## Team Contributions
+
+The table records work that can currently be verified from this repository.
+Items completed outside GitHub (for example, data preparation, experiment
+execution, or evaluation) should be added with a link to the corresponding
+artifact before submission. Blank evidence must not be interpreted as absence
+of contribution; it means the repository does not yet contain enough
+information to document that contribution accurately.
+
+| Student | GitHub username | Specific contributions | Supporting evidence |
+| --- | --- | --- | --- |
+| Yijin Yang | [Yijin-agent](https://github.com/Yijin-agent) | Designed and implemented configurable full/action/non-action uncertainty masking; added tests and run documentation; ran and analyzed WebShop and ALFWorld experiments; prepared result visualizations. | [masking implementation](selaur/uncertainty/masking.py), [tests](tests/selaur/), [seed-0 figures](results/seed0/), [two-seed WebShop figures](results/seed-comparison/), commits [`6884f05`](https://github.com/Yijin-agent/SELAUR-G7/commit/6884f05045bc9206161e4e9071f5b21f26ab6f67) and [`f7a41ad`](https://github.com/Yijin-agent/SELAUR-G7/commit/f7a41ad635b866fc39bfab17278d5a574af80527) |
+| Yuxuan Huang | _To be provided_ | _Add the member's actual completed work._ | _Add links to commits, files, experiment outputs, or other verifiable artifacts._ |
+| Li-En Ko | _To be provided_ | _Add the member's actual completed work._ | _Add links to commits, files, experiment outputs, or other verifiable artifacts._ |
+| You-Yu Chen | _To be provided_ | _Add the member's actual completed work._ | _Add links to commits, files, experiment outputs, or other verifiable artifacts._ |
+| Bowen Xi | _To be provided_ | _Add the member's actual completed work._ | _Add links to commits, files, experiment outputs, or other verifiable artifacts._ |
+
+The contribution table should be completed with each member's GitHub username
+and evidence before the repository is submitted for grading.
 
 ## Git Workflow
 
